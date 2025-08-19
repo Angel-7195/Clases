@@ -16,7 +16,7 @@ print("\n1. CREACIÓN DE UNA CLASE Y OBJETOS")
 print("-" * 40)
 
 class Persona:
-    def __init__(self, nombre, edad):
+    def __init__(self, nombre, edad:int):
         self.nombre = nombre
         self.edad = edad
 
@@ -44,14 +44,14 @@ class CuentaBancaria:
     def depositar(self, cantidad):
         self.__saldo += cantidad
 
-    def retirar(self, cantidad):
+    def retirar(self, cantidad) -> str:
         if cantidad <= self.__saldo:
             self.__saldo -= cantidad
             return f"Retiro exitoso de ${cantidad}"
         else:
             return "Fondos insuficientes"
 
-    def mostrar_saldo(self):
+    def mostrar_saldo(self) -> str:
         return f"Saldo actual: ${self.__saldo}"
 
 # Crear y usar cuenta bancaria
